@@ -18,8 +18,9 @@ module RiotJs
 
       def self.register_self(config)
         config.assets.configure do |env|
-          env.register_mime_type 'text/javascript', extensions: ['.tag'], charset: :js
-          env.register_preprocessor 'text/javascript', self
+          env.register_mime_type 'riot/tag', extensions: ['.js.riot']
+          env.register_transformer 'riot/tag', 'application/javascript', self
+          env.register_preprocessor 'riot/tag', ::Sprockets::DirectiveProcessor.new(comments: ["//", ["/*", "*/"]])
         end
       end
 
